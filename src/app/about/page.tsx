@@ -1,16 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 import members from "../data/members-list.json";
 import { Metadata } from "next";
-import { Twitter } from "lucide-react";
+import { ChevronDown, Twitter } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About | IYNA Japan",
@@ -176,57 +170,52 @@ export default function AboutPage() {
               <TagList tag={member.tag} />
               <SnsIcons sns={member.sns} />
               {(member.role === "academic advisor" ||
-                member.role === "advisor"||
+                member.role === "advisor" ||
                 member.role === "Executive Advisor & Operator") &&
                 member.description && (
-                  <Accordion
-                    type="single"
-                    collapsible
-                    className="w-full mt-3"
-                  >
-                    <AccordionItem value="description" className="border-gray-100">
-                      <AccordionTrigger className="text-sm text-gray-500 hover:text-gray-700">
-                        詳細
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <p className="whitespace-pre-line text-sm text-gray-600">
-                          {member.description}
-                        </p>
-                        <div className="flex flex-col gap-1 mt-2">
-                          {member.sns?.researchmap && (
-                            <Link
-                              href={member.sns.researchmap}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-                            >
-                              Researchmap →
-                            </Link>
-                          )}
-                          {member.sns?.website && (
-                            <Link
-                              href={member.sns.website}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-                            >
-                              Website →
-                            </Link>
-                          )}
-                          {member.sns?.note && (
-                            <Link
-                              href={normalizeNoteUrl(member.sns.note) || "#"}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-                            >
-                              Note →
-                            </Link>
-                          )}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
+                  <details className="member-details group/details mt-3 w-full">
+                    <summary className="flex cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium text-gray-500 outline-none hover:text-gray-700 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                      詳細
+                      <ChevronDown aria-hidden="true" className="size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200 group-open/details:rotate-180 motion-reduce:transition-none" />
+                    </summary>
+                    <div className="pb-4">
+                      <p className="whitespace-pre-line text-sm text-gray-600">
+                        {member.description}
+                      </p>
+                      <div className="flex flex-col gap-1 mt-2">
+                        {member.sns?.researchmap && (
+                          <Link
+                            href={member.sns.researchmap}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+                          >
+                            Researchmap →
+                          </Link>
+                        )}
+                        {member.sns?.website && (
+                          <Link
+                            href={member.sns.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+                          >
+                            Website →
+                          </Link>
+                        )}
+                        {member.sns?.note && (
+                          <Link
+                            href={normalizeNoteUrl(member.sns.note) || "#"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+                          >
+                            Note →
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </details>
                 )}
             </div>
           </FadeIn>

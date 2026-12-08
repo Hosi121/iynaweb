@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -128,4 +127,19 @@
 /* Unlayered — overrides Tailwind's container utility breakpoints */
 .container {
   max-width: 1000px;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .member-details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 200ms ease-out, content-visibility 200ms allow-discrete;
+    }
+
+    .member-details[open]::details-content {
+      block-size: auto;
+    }
+  }
 }
