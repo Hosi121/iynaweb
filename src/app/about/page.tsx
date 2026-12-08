@@ -1,16 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 import members from "../data/members-list.json";
-import { Metadata } from "next";
-import { Twitter } from "lucide-react";
+import type { Metadata } from "next";
+import { ChevronDown, Twitter } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About | IYNA Japan",
@@ -80,6 +74,138 @@ const visionItems = [
   },
 ];
 
+const SnsIcons = ({ sns }: { sns?: Member["sns"] }) => {
+  if (!sns) return null;
+  const noteUrl = normalizeNoteUrl(sns.note);
+  return (
+    <div className="flex gap-3 mt-2">
+      {sns.x && (
+        <Link
+          href={sns.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gray-400 hover:text-gray-600 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+        >
+          <Twitter className="h-4 w-4" />
+        </Link>
+      )}
+      {noteUrl && (
+        <Link
+          href={noteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gray-400 hover:text-gray-600 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+        >
+          <NoteIcon className="h-4 w-4" />
+        </Link>
+      )}
+    </div>
+  );
+};
+
+const TagList = ({ tag }: { tag?: string[] }) => {
+  if (!tag || tag.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5 mb-2">
+      {tag.map((t) => (
+        <span
+          key={t}
+          className="text-[10px] font-mono tracking-wider uppercase bg-gray-100 text-gray-500 rounded px-2 py-0.5"
+        >
+          {t}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+const MemberGrid = ({ list, label }: { list: Member[]; label: string }) => (
+  <section className="space-y-6">
+    <FadeIn>
+      <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-gray-400">
+        {label}
+      </p>
+    </FadeIn>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {list.map((member, i) => (
+        <FadeIn key={member.name} delayMs={i * 60}>
+          <div className="group rounded-xl border border-gray-100 p-5 transition-all duration-300 hover:border-gray-200 hover:shadow-sm">
+            {member.imageSrc && (
+              <div className="relative h-64 w-full mb-4 rounded-lg overflow-hidden bg-gray-50">
+                <Image
+                  src={member.imageSrc}
+                  alt={member.name}
+                  fill
+                  sizes="(min-width: 1024px) 280px, (min-width: 640px) calc(50vw - 44px), calc(100vw - 48px)"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+            )}
+            <h3 className="text-lg font-bold text-gray-900">
+              {member.name}
+            </h3>
+            {member.role && (
+              <p className="text-xs font-mono text-gray-400 mt-0.5 mb-2">
+                {member.role}
+              </p>
+            )}
+            <TagList tag={member.tag} />
+            <SnsIcons sns={member.sns} />
+            {(member.role === "academic advisor" ||
+              member.role === "advisor" ||
+              member.role === "Executive Advisor & Operator") &&
+              member.description && (
+                <details className="member-details group/details mt-3 w-full">
+                  <summary className="flex cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium text-gray-500 outline-none hover:text-gray-700 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                    詳細
+                    <ChevronDown aria-hidden="true" className="size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200 group-open/details:rotate-180 motion-reduce:transition-none" />
+                  </summary>
+                  <div className="pb-4">
+                    <p className="whitespace-pre-line text-sm text-gray-600">
+                      {member.description}
+                    </p>
+                    <div className="flex flex-col gap-1 mt-2">
+                      {member.sns?.researchmap && (
+                        <Link
+                          href={member.sns.researchmap}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+                        >
+                          Researchmap →
+                        </Link>
+                      )}
+                      {member.sns?.website && (
+                        <Link
+                          href={member.sns.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+                        >
+                          Website →
+                        </Link>
+                      )}
+                      {member.sns?.note && (
+                        <Link
+                          href={normalizeNoteUrl(member.sns.note) || "#"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
+                        >
+                          Note →
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </details>
+              )}
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  </section>
+);
+
 export default function AboutPage() {
   const advisorMembers = (members as Member[]).filter(
     (m) => m.role === "advisor" || m.role === "Executive Advisor & Operator",
@@ -96,143 +222,6 @@ export default function AboutPage() {
       m.role !== "alumni" &&
       m.role !== "academic advisor" &&
       m.role !== "Executive Advisor & Operator",
-  );
-
-  const SnsIcons = ({ sns }: { sns?: Member["sns"] }) => {
-    if (!sns) return null;
-    const noteUrl = normalizeNoteUrl(sns.note);
-    return (
-      <div className="flex gap-3 mt-2">
-        {sns.x && (
-          <Link
-            href={sns.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-gray-600 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-          >
-            <Twitter className="h-4 w-4" />
-          </Link>
-        )}
-        {noteUrl && (
-          <Link
-            href={noteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-gray-600 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-          >
-            <NoteIcon className="h-4 w-4" />
-          </Link>
-        )}
-      </div>
-    );
-  };
-
-  const TagList = ({ tag }: { tag?: string[] }) => {
-    if (!tag || tag.length === 0) return null;
-    return (
-      <div className="flex flex-wrap gap-1.5 mb-2">
-        {tag.map((t) => (
-          <span
-            key={t}
-            className="text-[10px] font-mono tracking-wider uppercase bg-gray-100 text-gray-500 rounded px-2 py-0.5"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-    );
-  };
-
-  const MemberGrid = ({ list, label }: { list: Member[]; label: string }) => (
-    <section className="space-y-6">
-      <FadeIn>
-        <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-gray-400">
-          {label}
-        </p>
-      </FadeIn>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {list.map((member, i) => (
-          <FadeIn key={member.name} delayMs={i * 60}>
-            <div className="group rounded-xl border border-gray-100 p-5 transition-all duration-300 hover:border-gray-200 hover:shadow-sm">
-              {member.imageSrc && (
-                <div className="relative h-64 w-full mb-4 rounded-lg overflow-hidden bg-gray-50">
-                  <Image
-                    src={member.imageSrc}
-                    alt={member.name}
-                    fill
-                    sizes="(min-width: 1024px) 280px, (min-width: 640px) calc(50vw - 44px), calc(100vw - 48px)"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-              )}
-              <h3 className="text-lg font-bold text-gray-900">
-                {member.name}
-              </h3>
-              {member.role && (
-                <p className="text-xs font-mono text-gray-400 mt-0.5 mb-2">
-                  {member.role}
-                </p>
-              )}
-              <TagList tag={member.tag} />
-              <SnsIcons sns={member.sns} />
-              {(member.role === "academic advisor" ||
-                member.role === "advisor"||
-                member.role === "Executive Advisor & Operator") &&
-                member.description && (
-                  <Accordion
-                    type="single"
-                    collapsible
-                    className="w-full mt-3"
-                  >
-                    <AccordionItem value="description" className="border-gray-100">
-                      <AccordionTrigger className="text-sm text-gray-500 hover:text-gray-700">
-                        詳細
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <p className="whitespace-pre-line text-sm text-gray-600">
-                          {member.description}
-                        </p>
-                        <div className="flex flex-col gap-1 mt-2">
-                          {member.sns?.researchmap && (
-                            <Link
-                              href={member.sns.researchmap}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-                            >
-                              Researchmap →
-                            </Link>
-                          )}
-                          {member.sns?.website && (
-                            <Link
-                              href={member.sns.website}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-                            >
-                              Website →
-                            </Link>
-                          )}
-                          {member.sns?.note && (
-                            <Link
-                              href={normalizeNoteUrl(member.sns.note) || "#"}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-sm text-pink-500 hover:text-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded outline-none transition-colors"
-                            >
-                              Note →
-                            </Link>
-                          )}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
-                )}
-            </div>
-          </FadeIn>
-        ))}
-      </div>
-    </section>
   );
 
   return (

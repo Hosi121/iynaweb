@@ -103,6 +103,7 @@ export default function Header() {
 
           {/* Menu toggle */}
           <button
+            type="button"
             className="relative z-50 flex items-center gap-3 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 rounded-lg outline-none transition-colors"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
