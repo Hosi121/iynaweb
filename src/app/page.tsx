@@ -333,7 +333,7 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 gap-6">
             {(posts as { events: { title: string; description: string; location?: string; links?: { label: string; href: string }[] }[] }).events.slice(0, 4).map((ev, i) => (
-              <FadeIn key={i} delayMs={i * 60}>
+              <FadeIn key={ev.title} delayMs={i * 60}>
                 <div className="group rounded-xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:border-gray-200 hover:shadow-sm space-y-3">
                   <h3 className="text-base font-bold text-gray-900">
                     {ev.title}
@@ -349,9 +349,9 @@ export default function HomePage() {
                   )}
                   {ev.links && ev.links.length > 0 && (
                     <div className="flex flex-wrap gap-3 pt-1">
-                      {ev.links.map((lk, j) => (
+                      {ev.links.map((lk) => (
                         <Link
-                          key={j}
+                          key={lk.href}
                           href={lk.href}
                           target="_blank"
                           rel="noopener noreferrer"

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Education | IYNA Japan",
@@ -21,15 +21,8 @@ const OG_IMAGE_PATTERN_FALLBACK =
 
 const parser = new Parser();
 
-type Article = {
-  title: string;
-  link: string;
-  contentSnippet?: string;
-  enclosure?: { url?: string };
-};
-
 export default async function EducationPage() {
-  let feed;
+  let items: Parser.Item[] = [];
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -41,44 +34,44 @@ export default async function EducationPage() {
       if (!response.ok)
         throw new Error(`RSS request failed: ${response.status}`);
       const xml = await response.text();
-      feed = await parser.parseString(xml);
+      const feed = await parser.parseString(xml);
+      items = feed.items;
     } finally {
       clearTimeout(timeoutId);
     }
   } catch (e) {
     console.error("RSS parse error:", e);
-    feed = { items: [] as Article[] };
   }
-  const rawArticles = feed.items?.slice(0, 6) as Article[];
+  const rawArticles = items
+    .filter((item): item is Parser.Item & { link: string } => Boolean(item.link))
+    .slice(0, 6);
 
   const articles = await Promise.all(
     rawArticles.map(async (item) => {
       let imageUrl = item.enclosure?.url ?? "";
       if (!imageUrl) {
         try {
-          if (item.link) {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(
-              () => controller.abort(),
-              FETCH_TIMEOUT_MS,
-            );
-            try {
-              const response = await fetch(item.link, {
-                signal: controller.signal,
-                next: { revalidate: REVALIDATE_SECONDS },
-              });
-              if (!response.ok)
-                throw new Error(
-                  `Article request failed: ${response.status}`,
-                );
-              const html = await response.text();
-              imageUrl =
-                OG_IMAGE_PATTERN.exec(html)?.[1] ??
-                OG_IMAGE_PATTERN_FALLBACK.exec(html)?.[1] ??
-                "";
-            } finally {
-              clearTimeout(timeoutId);
-            }
+          const controller = new AbortController();
+          const timeoutId = setTimeout(
+            () => controller.abort(),
+            FETCH_TIMEOUT_MS,
+          );
+          try {
+            const response = await fetch(item.link, {
+              signal: controller.signal,
+              next: { revalidate: REVALIDATE_SECONDS },
+            });
+            if (!response.ok)
+              throw new Error(
+                `Article request failed: ${response.status}`,
+              );
+            const html = await response.text();
+            imageUrl =
+              OG_IMAGE_PATTERN.exec(html)?.[1] ??
+              OG_IMAGE_PATTERN_FALLBACK.exec(html)?.[1] ??
+              "";
+          } finally {
+            clearTimeout(timeoutId);
           }
         } catch (err) {
           console.warn(`Failed to fetch image for ${item.link}`, err);
@@ -86,7 +79,7 @@ export default async function EducationPage() {
       }
       return {
         title: item.title,
-        link: item.link!,
+        link: item.link,
         snippet: item.contentSnippet,
         imageUrl,
       };

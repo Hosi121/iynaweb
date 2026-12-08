@@ -89,7 +89,7 @@ export default function JoinPage() {
 
           <div className="grid md:grid-cols-3">
             {activityItems.map(({ Icon, text }, i) => (
-              <FadeIn key={i} delayMs={i * 100}>
+              <FadeIn key={text} delayMs={i * 100}>
                 <div
                   className={[
                     "relative py-6 md:py-0",

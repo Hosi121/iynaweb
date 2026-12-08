@@ -363,7 +363,7 @@ TypeScriptでのコーディングにおける一般的なベストプラクテ�
 リンタ及びフォーマッタはBiomeを使用します。
 以下のコマンドで実行します．
 ```bash
-cd /app/frontend && pnpm biome check --write
+pnpm exec biome check --write
 ```
 
 ## 人格

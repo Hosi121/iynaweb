@@ -52,7 +52,7 @@ export default function NewsAndEventsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {events.map((ev, idx) => (
-            <FadeIn key={idx} delayMs={idx * 60}>
+            <FadeIn key={ev.title} delayMs={idx * 60}>
               <div className="group rounded-xl border border-gray-100 p-6 transition-all duration-300 hover:border-gray-200 hover:shadow-sm space-y-4">
                 <h3 className="text-base font-bold text-gray-900 group-hover:text-pink-600 transition-colors duration-300">
                   {ev.title}
@@ -80,9 +80,9 @@ export default function NewsAndEventsPage() {
 
                 {ev.links && ev.links.length > 0 && (
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {ev.links.map((lk, i) => (
+                    {ev.links.map((lk) => (
                       <Link
-                        key={i}
+                        key={lk.href}
                         href={lk.href}
                         target="_blank"
                         rel="noopener noreferrer"

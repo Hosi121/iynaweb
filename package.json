@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "npm run lint && next build --no-lint",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "biome lint ."
   },
   "dependencies": {
     "lucide-react": "^0.515.0",
@@ -17,13 +17,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^20",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9",
-    "eslint-config-next": "15.5.29",
     "tailwindcss": "^4.1.18",
     "typescript": "^5"
   },
