@@ -32,7 +32,7 @@ export default function CompetitionPage() {
         </div>
       </section>
 
-      <section aria-labelledby="nri-2026-heading" className="px-6 py-12 sm:py-16">
+      <section aria-labelledby="nri-2026-heading" className="px-6 pt-12 pb-6 sm:pt-16 sm:pb-8">
         <div className="container mx-auto">
           <FadeIn className="mb-10">
             <Image
@@ -90,7 +90,7 @@ export default function CompetitionPage() {
         </div>
       </section>
 
-      <section aria-labelledby="nri-schedule-heading" className="border-t border-gray-100 bg-gray-50/50 px-6 py-12 sm:py-16">
+      <section aria-labelledby="nri-schedule-heading" className="border-t border-gray-100 bg-gray-50/50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16">
         <div className="container mx-auto">
           <FadeIn>
             <p className="mb-4 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
