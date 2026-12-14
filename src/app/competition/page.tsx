@@ -1,5 +1,7 @@
+import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import FadeIn from "@/components/FadeIn";
 
 export const metadata: Metadata = {
   title: "Competition | IYNA Japan",
@@ -9,96 +11,134 @@ export const metadata: Metadata = {
 
 export default function CompetitionPage() {
   return (
-    <main className="container mx-auto space-y-8 px-6 py-12 sm:space-y-12">
-      <div className="hero-placeholder flex justify-center">
-        <Image
-          src="/competition/images/title.png"
-          alt="NRI タイトルビジュアル"
-          width={657}
-          height={215}
-          priority
-          sizes="(min-width: 1024px) 657px, calc(100vw - 48px)"
-          className="h-auto"
-        />
-      </div>
-
-      <section
-        aria-labelledby="nri-2026-heading"
-        className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#e4d9d9] bg-[#f8f6f2] text-[#18202e]"
-      >
-        <div className="h-1.5 bg-gradient-to-r from-[#87123e] via-[#a91d50] to-[#d69bb0]" />
-        <div className="space-y-7 p-6 sm:p-10">
-          <div className="space-y-4">
-            <p className="text-xs font-semibold tracking-widest text-[#a91d50] sm:text-sm">
-              NEUROINNOVATION RESEARCH IDEATHON 2026
+    <main>
+      <section className="border-b border-gray-100 px-6 pt-12 pb-16">
+        <div className="container mx-auto">
+          <FadeIn>
+            <p className="mb-4 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
+              Competition
             </p>
-            <h1 id="nri-2026-heading" className="text-2xl font-bold leading-tight sm:text-4xl">
-              第2回 NRI（2026年度）<br className="sm:hidden" />開催のお知らせ
+          </FadeIn>
+          <FadeIn delayMs={100}>
+            <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
+              大会
             </h1>
-            <p className="text-lg font-semibold leading-relaxed text-[#a91d50] sm:text-xl">
+          </FadeIn>
+          <FadeIn delayMs={200}>
+            <p className="mt-4 text-lg text-gray-500">
+              Neuroinnovation Research Ideathon (NRI)
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section aria-labelledby="nri-2026-heading" className="px-6 py-12 sm:py-16">
+        <div className="container mx-auto">
+          <FadeIn className="mb-10">
+            <Image
+              src="/competition/images/title.png"
+              alt="NRI タイトルビジュアル"
+              width={657}
+              height={215}
+              priority
+              sizes="(min-width: 1024px) 657px, calc(100vw - 48px)"
+              className="h-auto max-w-full"
+            />
+          </FadeIn>
+
+          <FadeIn delayMs={100} className="max-w-3xl space-y-4">
+            <p className="font-mono text-xs tracking-[0.2em] uppercase text-pink-600">
+              NRI 2026
+            </p>
+            <h2 id="nri-2026-heading" className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+              第2回 NRI（2026年度）開催のお知らせ
+            </h2>
+            <p className="text-lg font-medium text-pink-600">
               神経科学の未解決課題に、あなたのアイデアを。
             </p>
-            <p className="leading-relaxed text-[#4b5058]">
+            <p className="leading-relaxed text-gray-500">
               IYNA Japan は、第2回 Neuroinnovation Research Ideathon (NRI)
               を開催いたします。NRI は、中高生が神経科学に関する未解決の課題に対し、
               独自の解決アプローチを提案するアイデアソンです。
             </p>
-          </div>
+          </FadeIn>
 
-          <section aria-labelledby="nri-schedule-heading" className="space-y-4 border-t border-[#e4d9d9] pt-6">
-            <div>
-              <p className="text-xs font-semibold tracking-widest text-[#a91d50]">SCHEDULE</p>
-              <h2 id="nri-schedule-heading" className="mt-1 text-xl font-bold">開催日程</h2>
-            </div>
-            <ol className="grid gap-3 sm:grid-cols-3">
-              <li className="rounded-lg border border-[#e4d9d9] bg-white p-4 sm:p-5">
-                <p className="text-xs font-semibold text-[#a91d50]">01 / 応募受付</p>
-                <p className="mt-3 text-sm font-semibold leading-relaxed">
-                  <time dateTime="2026-12-15">2026年12月15日（火）</time>
-                  <br />〜 <time dateTime="2027-02-14">2027年2月14日（日）</time>
-                </p>
-              </li>
-              <li className="rounded-lg border border-[#e4d9d9] bg-white p-4 sm:p-5">
-                <p className="text-xs font-semibold text-[#a91d50]">02 / 決勝進出発表</p>
-                <p className="mt-3 text-lg font-bold">2027年2月下旬</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#4b5058]">決勝進出6チーム発表</p>
-              </li>
-              <li className="rounded-lg bg-[#18202e] p-4 text-white sm:p-5">
-                <p className="text-xs font-semibold text-[#f5b7cf]">03 / 最終オフライン審査</p>
-                <p className="mt-3 text-lg font-bold">
-                  <time dateTime="2027-03-24">2027年3月24日（水）</time>
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#e5e7eb]">
-                  順天堂大学 本郷・お茶の水キャンパス（予定）
-                </p>
-              </li>
-            </ol>
-          </section>
-
-          <div className="space-y-4 border-t border-[#e4d9d9] pt-6">
-            <p className="text-sm leading-relaxed text-[#4b5058]">
-              大会の詳細や応募については、NRI 公式サイトおよび募集要項をご確認ください。
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <FadeIn delayMs={200} className="mt-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <a
                 href="https://nri.iyna-japan.com/"
-                className="inline-flex min-h-12 items-center justify-center gap-6 rounded-md bg-[#a91d50] px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-[#87123e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a91d50]"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gray-900 px-7 py-3 text-sm font-medium text-white outline-none transition-all duration-300 hover:bg-pink-600 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 active:bg-pink-700"
               >
                 NRI 公式サイトへ
-                <span aria-hidden="true">→</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
               <a
                 href="https://nri.iyna-japan.com/nri2026_competition_guide.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md border border-[#a91d50] bg-white px-6 py-3 text-center font-semibold text-[#a91d50] transition-colors hover:bg-[#fce7f3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a91d50]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-gray-300 px-7 py-3 text-sm font-medium text-gray-700 outline-none transition-all duration-300 hover:border-gray-900 hover:bg-gray-900 hover:text-white focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2"
               >
                 募集要項（PDF）
-                <span aria-hidden="true">↗</span>
+                <ExternalLink aria-hidden="true" className="h-4 w-4" />
                 <span className="sr-only">（新しいタブで開きます）</span>
               </a>
             </div>
-          </div>
+            <p className="mt-4 text-sm leading-relaxed text-gray-500">
+              大会の詳細や応募については、NRI 公式サイトおよび募集要項をご確認ください。
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section aria-labelledby="nri-schedule-heading" className="border-t border-gray-100 bg-gray-50/50 px-6 py-12 sm:py-16">
+        <div className="container mx-auto">
+          <FadeIn>
+            <p className="mb-4 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
+              Schedule
+            </p>
+            <h2 id="nri-schedule-heading" className="mb-8 text-3xl font-bold text-gray-900">
+              開催日程
+            </h2>
+          </FadeIn>
+          <ol className="grid gap-6 md:grid-cols-3">
+            <li>
+              <FadeIn className="h-full" delayMs={60}>
+                <div className="h-full space-y-3 rounded-xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:border-gray-200 hover:shadow-sm">
+                  <span className="font-mono text-sm text-pink-600 tabular-nums">01</span>
+                  <h3 className="text-lg font-bold text-gray-900">応募受付</h3>
+                  <p className="font-semibold leading-relaxed text-gray-900">
+                    <time dateTime="2026-12-15">2026年12月15日（火）</time>
+                    <br />〜 <time dateTime="2027-02-14">2027年2月14日（日）</time>
+                  </p>
+                </div>
+              </FadeIn>
+            </li>
+            <li>
+              <FadeIn className="h-full" delayMs={120}>
+                <div className="h-full space-y-3 rounded-xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:border-gray-200 hover:shadow-sm">
+                  <span className="font-mono text-sm text-pink-600 tabular-nums">02</span>
+                  <h3 className="text-lg font-bold text-gray-900">決勝進出発表</h3>
+                  <p className="font-semibold text-gray-900">2027年2月下旬</p>
+                  <p className="text-sm leading-relaxed text-gray-500">決勝進出6チーム発表</p>
+                </div>
+              </FadeIn>
+            </li>
+            <li>
+              <FadeIn className="h-full" delayMs={180}>
+                <div className="h-full space-y-3 rounded-xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:border-gray-200 hover:shadow-sm">
+                  <span className="font-mono text-sm text-pink-600 tabular-nums">03</span>
+                  <h3 className="text-lg font-bold text-gray-900">最終オフライン審査</h3>
+                  <p className="font-semibold text-gray-900">
+                    <time dateTime="2027-03-24">2027年3月24日（水）</time>
+                  </p>
+                  <p className="flex items-start gap-1.5 text-sm leading-relaxed text-gray-500">
+                    <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-pink-600" />
+                    順天堂大学 本郷・お茶の水キャンパス（予定）
+                  </p>
+                </div>
+              </FadeIn>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
