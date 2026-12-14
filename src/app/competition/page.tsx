@@ -12,40 +12,35 @@ export const metadata: Metadata = {
 export default function CompetitionPage() {
   return (
     <main>
-      <section className="border-b border-gray-100 px-6 pt-12 pb-16">
-        <div className="container mx-auto">
-          <FadeIn>
+      <section className="border-b border-gray-100 px-6 py-8 sm:py-10">
+        <div className="container mx-auto grid items-center gap-6 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
+          <FadeIn className="min-w-0">
             <p className="mb-4 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
               Competition
             </p>
-          </FadeIn>
-          <FadeIn delayMs={100}>
             <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
               大会
             </h1>
-          </FadeIn>
-          <FadeIn delayMs={200}>
-            <p className="mt-4 text-lg text-gray-500">
+            <p className="mt-3 text-base leading-relaxed text-gray-500 sm:text-lg">
               Neuroinnovation Research Ideathon (NRI)
             </p>
           </FadeIn>
-        </div>
-      </section>
-
-      <section aria-labelledby="nri-2026-heading" className="px-6 pt-12 pb-6 sm:pt-16 sm:pb-8">
-        <div className="container mx-auto">
-          <FadeIn className="mb-10">
+          <FadeIn delayMs={100} className="flex min-w-0 items-center justify-center md:justify-end">
             <Image
               src="/competition/images/title.png"
               alt="NRI タイトルビジュアル"
               width={657}
               height={215}
               priority
-              sizes="(min-width: 1024px) 657px, calc(100vw - 48px)"
-              className="h-auto max-w-full"
+              sizes="(min-width: 1024px) 530px, (min-width: 768px) 52vw, calc(100vw - 48px)"
+              className="h-auto w-full max-w-[560px]"
             />
           </FadeIn>
+        </div>
+      </section>
 
+      <section aria-labelledby="nri-2026-heading" className="px-6 pt-6 pb-6 sm:pt-8 sm:pb-8">
+        <div className="container mx-auto">
           <FadeIn delayMs={100} className="max-w-3xl space-y-4">
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-pink-600">
               NRI 2026
